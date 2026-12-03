@@ -512,10 +512,10 @@ CMD.cowsay=function(){var t=(hist[hist.length-1].split(/\s+/).slice(1).join(" ")
 CMD.help=function(){say("help  whoami  socials  skills  projects  neofetch  cowsay <text>");say("theme <name>  style <name>  weather <mode>  matrix  music  date  ls  hack  clear  exit");say("themes: "+names(THEMES));say("styles: "+names(STYLES));say("weather: "+WM.join(", "))};
 // FAQ accordion
 var FAQ=[   // edit these: q = question, a = answer
-  {q:"what do you code?", a:"HTML, Python and Lua. check the projects section above."},
-  {q:"what song is playing?", a:"Nights Like These by The Kid LAROI."},
-  {q:"where can i dm you?", a:"discord: venzois_ (tap the discord icon to copy it)."},
-  {q:"can i hire you?", a:"YES PLEASE PLEASE HIRE ME."}
+  {q:"what do you code?", a:"HTML, Python and Lua. i usually make personal projects for me and my friends to mess around with, ive had experience in many roblox developer studios"},
+  {q:"what song is playing?", a:"Nights Like These - The Kid LAROI"},
+  {q:"where can i dm you?", a:"discord: venzois_ (tap the discord icon to copy it)"},
+  {q:"can i hire you?", a:"YES PLEASE PLEASE HIRE ME"}
 ];
 (function(){var box=$("faqs"),cur=null,io;if(!FAQ.length){$("faq").style.display="none";return}
  io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.15});
