@@ -207,11 +207,15 @@ main.glitch{animation:shake .25s steps(2) 4;filter:hue-rotate(90deg) saturate(2)
 var DEFAULT_THEME="purple";   // purple | reeses | ocean | sakura | matrix
 var DEFAULT_STYLE="glass";    // glass | neon | retro | minimal
 var SKILLS=[["HTML","#ff6a3d"],["Python","#ffd43b"],["Lua","#5b8cff"]];   // [name, glow color]
+var SHOW_PROJECTS=false;        // true = show the projects section | false = remove it entirely
+var SHOW_PROJECT_LINKS=true;   // true = project cards link to their link below | false = every card is plain, no links
 var PROJECTS=[   // link:"" = a card with no link
-  {name:"Speak Yo", desc:"text-to-speech website", tags:["HTML","JS"], link:""},
-  {name:"This page", desc:"the bio page you're looking at", tags:["HTML","CSS","JS"], link:""},
+  {name:"Speak Yo", desc:"text-to-speech website", tags:["HTML","JS"], link:""},   // add its live URL here
+  {name:"This page", desc:"the bio page you're looking at", tags:["HTML","CSS","JS"], link:"https://github.com/venzois/card"},
   {name:"Project name", desc:"what it does, in one line", tags:["Lua"], link:""}
 ];
+if(!SHOW_PROJECT_LINKS)PROJECTS.forEach(function(p){p.link=""});
+if(!SHOW_PROJECTS)PROJECTS=[];
 var BOOT_LINES=["> booting ven.dev ...","> loading assets ........ [ok]","> syncing music ........ [ok]","> night mode ........... [on]","> ready."];   // lines typed on the intro screen
 var LYRICS_IN_CARD=true;      // true = lyrics inside the card | false = own section below the card
 var MUSIC_URL="nightslikethese.mp3";             // link to YOUR audio file (mp3) once you host this page yourself; empty = built-in ambient tune
@@ -407,7 +411,7 @@ var bc=0,bt;$("badge").addEventListener("click",function(){bc++;clearTimeout(bt)
  var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.15});
  pg.querySelectorAll(".pc").forEach(function(c){io.observe(c)})})();
 CMD.skills=function(){say(SKILLS.map(function(s){return s[0]}).join("  "))};
-CMD.projects=function(){PROJECTS.forEach(function(p){say(p.name+(p.link?" → "+p.link:"")+(p.desc?"  — "+p.desc:""))})};
+CMD.projects=function(){if(!PROJECTS.length)say("no projects to show");PROJECTS.forEach(function(p){say(p.name+(p.link?" → "+p.link:"")+(p.desc?"  — "+p.desc:""))})};
 // music visualizer + progress bar
 var VZ=$("viz"),vx=VZ.getContext("2d"),AN=null,VD=null;
 function viz(node,ctx){AN=ctx.createAnalyser();AN.fftSize=64;VD=new Uint8Array(AN.frequencyBinCount);node.connect(AN)}
