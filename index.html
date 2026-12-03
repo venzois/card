@@ -291,8 +291,19 @@ var ti=0,ci=0,del=false;
  if(del&&ci<=0){del=false;ti++}
  ci+=del?-1:1;setTimeout(type,del?40:90)})();
 // views
-var n=0;try{n=(+localStorage.getItem("v")||0)+1;localStorage.setItem("v",n)}catch(e){n=1}
-$("views").textContent=n;
+// real visitor counter: shared across everyone, +1 only once per browser
+var COUNTER_NS="venzois-card-site";   // change this to any unique name; it is your counter's id
+(function(){var el=$("views"),seen=false,ok=true;el.textContent="–";
+ try{seen=localStorage.getItem("counted")=="1"}catch(e){ok=false}
+ var A=[ // [url to read, url to +1, field holding the number]
+  ["https://api.counterapi.dev/v1/"+COUNTER_NS+"/visits","https://api.counterapi.dev/v1/"+COUNTER_NS+"/visits/up","count"],
+  ["https://abacus.jasoncameron.dev/get/"+COUNTER_NS+"/visits","https://abacus.jasoncameron.dev/hit/"+COUNTER_NS+"/visits","value"]];
+ function go(i){if(i>=A.length)return;
+  fetch(seen||!ok?A[i][0]:A[i][1]).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+   var v=d&&d[A[i][2]];if(typeof v!="number")throw 0;el.textContent=v.toLocaleString();
+   if(!seen&&ok){try{localStorage.setItem("counted","1")}catch(e){}}
+  }).catch(function(){go(i+1)})}
+ go(0)})();
 // copy
 $("copy").onclick=function(e){e.preventDefault();try{navigator.clipboard.writeText(this.dataset.v)}catch(x){}
  $("tip").textContent="Discord copied: "+this.dataset.v;setTimeout(function(){$("tip").textContent=""},1800)};
